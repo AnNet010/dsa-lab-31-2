@@ -54,7 +54,7 @@ jobs:
           cache-dependency-path: rgz/requirements.txt
       - run: pip install -r requirements.txt
       - run: python -m scripts.create_schema
-      - run: pytest -q
+      - run: python -m pytest -q
 
   build:
     runs-on: ubuntu-latest
