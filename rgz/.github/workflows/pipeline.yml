@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: rgz
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -17,14 +21,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: pip
+            cache-dependency-path: rgz/requirements.txt
       - run: pip install -r requirements.txt
       - run: ruff check .
 
   test:
+    needs: lint
     runs-on: ubuntu-latest
     env:
-      POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+      POSTGRES_PASSWORD: purchase123
       POSTGRES_HOST: localhost
       POSTGRES_USER: purchase
       POSTGRES_DB: purchase
@@ -32,7 +37,7 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          POSTGRES_PASSWORD: purchase123
           POSTGRES_USER: purchase
           POSTGRES_DB: purchase
         ports:
@@ -45,12 +50,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: pip
+            cache-dependency-path: rgz/requirements.txt
       - run: pip install -r requirements.txt
       - run: python -m scripts.create_schema
       - run: pytest -q
 
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -61,7 +67,7 @@ jobs:
     needs: [lint, test, build]
     runs-on: ubuntu-latest
     env:
-      POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+      POSTGRES_PASSWORD: purchase123
     steps:
       - uses: actions/checkout@v4
       - run: docker compose up -d --build
