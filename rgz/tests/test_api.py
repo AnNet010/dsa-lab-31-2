@@ -101,6 +101,7 @@ def test_parallel_checks(budget: bool, supplier: bool, expected: str):
 
 def test_health():
     assert client.get("/health").json() == {"status": "ok", "db": "ok"}
+    assert False, "Специальное падение теста для проверки раздела XI"
 
 
 def test_history_immutable():
