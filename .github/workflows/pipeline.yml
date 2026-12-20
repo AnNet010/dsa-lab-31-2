@@ -29,7 +29,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      POSTGRES_PASSWORD: purchase123
+      POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
       POSTGRES_HOST: localhost
       POSTGRES_USER: purchase
       POSTGRES_DB: purchase
@@ -37,7 +37,7 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_PASSWORD: purchase123
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
           POSTGRES_USER: purchase
           POSTGRES_DB: purchase
         ports:
@@ -67,7 +67,7 @@ jobs:
     needs: [lint, test, build]
     runs-on: ubuntu-latest
     env:
-      POSTGRES_PASSWORD: purchase123
+      POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - run: docker compose up -d --build
